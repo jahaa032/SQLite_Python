@@ -13,6 +13,15 @@ CREATE TABLE IF NOT EXISTS inventar(
 )     
 """)
 
+c.execute("""
+CREATE TABLE IF NOT EXISTS salg(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    vare_id TEXT NOT NULL,
+    dato REAL,
+    antall INTEGER NOT NULL
+)     
+""")
+
 def legg_til_vare():
     tittel = input("Tittel: ")
     pris = input("Pris: ")
@@ -24,24 +33,36 @@ def slett_vare():
     c.execute("SELECT id, tittel FROM inventar")
     rader = c.fetchall()
     for rad in rader:
-        print(rad)
+         print(f"{rad[0]}. {rad[1]}")
     slettes = input("Skriv in id til bok som skal slettes:")
+    print(slettes)
     c.execute("DELETE FROM inventar WHERE id = ?", (slettes))
     c.execute("SELECT tittel FROM inventar WHERE id = ?", (slettes))
     boktittel = c.fetchone()
     print(f"{boktittel} slettes")
     kobling.commit()
 
+def vise_lageret():
+    c.execute("SELECT id, tittel FROM inventar")
+    rader = c.fetchall()
+    for rad in rader:
+        print(rad)
 
-
-
-    # navn = input("Navn: ")
-    # pris = input("Pris: ")
-    # antall = input("Antall:")
-    # c.execute("INSERT INTO inventar (navn,pris,antall), VALUES(?,?,?)", (navn, pris, antall))
-    # kobling.commit()
-
-
+def registrer_salg():
+    c.execute("SELECT * FROM inventar")
+    rader = c.fetchall()
+    for rad in rader:
+        print(rad)
+    slettes = input("Skriv in id til bok som skal slettes:")
+    c.execute("DELETE FROM inventar WHERE id = ?", (slettes))
+    c.execute("SELECT tittel FROM inventar WHERE id = ?", (slettes))
+    boktittel = c.fetchone()
+    print(f"{boktittel} slettes")
+    vare_id = input("Vare_id: ")
+    dato = input("Dato: ")
+    antall = input("Antall: ")
+    c.execute("INSERT INTO salg (vare_id,dato,antall) VALUES(?,?,?)", (vare_id, dato, antall))
+    kobling.commit()
 
 inn = ""
 while inn != "q":
@@ -49,6 +70,8 @@ while inn != "q":
 MENY
 1. Legg til vare
 2. Slett vare
+3. Vis lageret
+4. Registrer salg
 q Avslutt   
 """)
     inn = input(":")
@@ -56,6 +79,10 @@ q Avslutt
         legg_til_vare()
     elif inn == "2":
         slett_vare()
+    elif inn == "3":
+        vise_lageret()
+    elif inn == "4":
+        registrer_salg()
 
 
 
