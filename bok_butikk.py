@@ -68,40 +68,9 @@ def salg():
     kobling.commit()
     print("Salg registrert")
 
-    # c.execute("SELECT * FROM inventar")
-    # rader = c.fetchall()
-    # for rad in rader:
-    #     print(f"{rad[0]}. {rad[1]}")
-    # slettes = input("Skriv in id til bok som skal slettes:")
-    # c.execute("DELETE FROM inventar WHERE id = ?", (slettes))
-    # c.execute("SELECT tittel FROM inventar WHERE id = ?", (slettes))
-    # boktittel = c.fetchone()
-    # print(f"{boktittel} slettes")
-    # vare_id = input("Vare_id: ")
-    # dato = input("Dato: ")
-    # antall = input("Antall: ")
-    # c.execute("INSERT INTO salg (vare_id,dato,antall) VALUES(?,?,?)", (vare_id, dato, antall))
-    # kobling.commit()
-
-
-    # c.execute("SELECT * FROM inventar")
-    # rader = c.fetchall()
-    # for rad in rader:
-    #     print(f"{rad[0]}.{rad[1]} {rad[3]}")
-    # remove = ("Skriv in id til tingen du vil kjøpe")
-    # antall = input("Skriv in hvor mange du vil kjøpe: ")
-    # c.execute("SELECT tittel FROM inventar WHERE id = ?", (remove)(selg))
-    # boktittel = c.fetchone()
-    # print(f"{boktittel} slettes")
-    # c.execute("INSERT INTO salg (vare_id,dato,antall) VALUES(?,?,?)")
-
-
-
-   
 
 def raport():
-    c.execute("SELECT * FROM inventar")
-    Intekt = ("pris")
+    pass
 
 inn = ""
 while inn != "q":
